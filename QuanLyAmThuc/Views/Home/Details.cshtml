@@ -1,0 +1,46 @@
+﻿@model QuanLyAmThuc.Models.MonAn
+
+@{
+    ViewData["Title"] = "Chi tiết bài học - " + Model.TenMon;
+}
+
+<div class="container my-5">
+    <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary mb-4 shadow-sm">
+        <i class="bi bi-arrow-left"></i> ⬅ Quay lại danh sách món ăn
+    </a>
+
+    <div class="row g-5">
+        <div class="col-md-5">
+            <div class="border rounded-3 shadow-sm bg-white p-2">
+                <img src="@Model.HinhAnh"
+                     class="img-fluid rounded-2 w-100 shadow-sm"
+                     alt="Hình ảnh đặc sản @Model.TenMon"
+                     style="height: 400px; object-fit: cover;" />
+            </div>
+            <p class="text-center text-muted fst-italic mt-3" style="font-size: 0.9rem;">
+                Hình 3.2: Giao diện hiển thị hình ảnh thực tế của món @Model.TenMon tại trang chi tiết
+            </p>
+        </div>
+
+        <div class="col-md-7">
+            <div class="d-flex align-items-center gap-3 mb-2">
+                <h1 class="fw-bold text-danger my-0">@Model.TenMon</h1>
+                <span class="badge bg-danger fs-6">📍 Đặc sản @Model.DacSan</span>
+            </div>
+            <p class="text-muted fs-5 mb-4">Phân loại vùng miền: <span class="badge bg-dark">Miền @Model.VungMien</span></p>
+            <hr />
+
+            <div class="mb-4">
+                <h4 class="text-primary fw-semibold"><i class="bi bi-info-circle-fill"></i> 1. Giới thiệu món ăn</h4>
+                <p class="text-dark lh-base fs-6 text-justify" style="text-align: justify;">@Model.MoTa</p>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="text-success fw-semibold"><i class="bi bi-cart-check-fill"></i> 2. Nguyên liệu chuẩn bị</h4>
+                <div class="p-3 bg-success bg-opacity-10 border border-success border-opacity-25 rounded-3">
+                    <p class="text-dark mb-0 lh-lg">@Model.NguyenLieu</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
